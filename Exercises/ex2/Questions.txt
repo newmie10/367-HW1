@@ -1,0 +1,30 @@
+1. Draw the stack after:
+       0x0804918f <+25>:	mov    DWORD PTR [ebp-0x8],0x0
+   
+    and before:
+       0x08049196 <+32>:	jmp    0x80491bb <main+69>
+
+2. This bug mirrors the snort (open source network IDS) remote bug
+    in the BO preprocessor.  This allowed for shell access to the
+    device which would then allow dfor full visibility of all
+    packets routed through the device.  It would also allow for 
+    modification of all traffic going through the device for password
+    theft attacks.
+
+    (https://www.cis.gov/news-events/alerts/2005/10/18/snort-back-orifice-preprocessor-buffer-overflow)
+
+    One of the first PhDs with a cyber security focus famously declared
+    it unexploitable due to the interference of the count variable in
+    the overflow.  
+
+    The example provided shows how small variations in stack layout can
+    wreck the effectiveness of mitigations such as stack cookies.  
+
+    a. What minor compiler changes could render this example unexploitable?
+    b. What code changes could render this example unexploitable?
+
+3. Making this exploit work reliably can be problematic.  The correct answer here still
+    doesnt return to a hard coded stack address, but uses a jmp esp or jmp ebp gadget
+    and some custom assembly to jump backwards.  In this case a nop sled is acceptable
+    as a relaible solution.  Why is this? (optional EC question)
+

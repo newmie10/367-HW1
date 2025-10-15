@@ -1,0 +1,22 @@
+1)  Draw the stack for this program from the arguments to main at the top to the 
+	location of ESP after the function preable is finished. (You do not need
+	to draw the arguments to function calls made in the program.) Label ESP,
+	EBP, control data, and local variables with their sizes when they are not
+	primitive data types.
+
+2) The exploitation of this program can be split into three distinct sections.  
+	Please list each section, along with the goals of the attacker. 
+
+3) This program allows for the transition of a stack based buffer overflow
+	into a generic write-what-where primitive.  What qualities define
+	a write-what-where primitive? What benefits does it confer over
+	a stack based buffer overflow, and what limitations does it have?
+
+4) The understanding of linking and loading on linux allows for a generic
+	solution with this write-what-where.  Please explain the function of
+	the code in the .plt section, and how it interacts with the function
+	pointers in the .got section.  Why is it necessary that the .got 
+	section be writable?
+
+5) Why can't we simply perform the generic stack based buffer overflow attack
+	in this program? 

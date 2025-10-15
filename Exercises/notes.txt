@@ -1,0 +1,12 @@
+The global variable at the top is a function pointer, (fn1). Making sure that system function is loaded from libc? Look at linking and loading to figure out how to take control of the program. Overwrite global offset table using the function pointer system variable. 
+
+Stack cookie lives at the top of the stack and is set to characters that you cant enter to make sure nothing has been fooled with? Same bug as remote brute SNORT bug. This program is an example of how to beat a stack cookie. Use hardware breakpoints, watch, rwatch. If it sees memory accessed it stops execution and goes to debugger. 
+
+LABY:
+Load in pointer to argv1 first on stack, then ret and EBP before it dives into vFunc. Limited capacity write, can only rewrite least significant byte of EBP to a 0 (null terminator). Contorlling EBP controls where the top o fthe current stack frame is, so writing 256 bytes 1 
+
+HW2: Take a linear write and turn it into a nonlinear write to control what happens to the write at some point, use that ot bypass the canary check.
+
+Mitigation - something changed in a compiler or library to try to prevent you from doing this type of stack overflowand general attack. (stack canary). Next is ASLR (Address Space Layout Randomization), modules loaded in are put in pseudorandom places. When a file is loaded, it is still laoded as one big chunk even if it is in a random place. Not the same for the stack or the heap.
+
+overwrite argc with something in nasm? first figure out how to overwrite i correctly, then overwrite ret and then also argc.  
